@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cellular Automaton Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="toolbar">
+            <div class="brand">
+                <h1>Cellular Automaton Lab</h1>
+                <span id="fps-counter" class="metric">0 FPS</span>
+            </div>
+            <div class="controls-group">
+                <button id="btn-play" class="btn primary">Play</button>
+                <button id="btn-step" class="btn">Step</button>
+                <button id="btn-clear" class="btn">Clear</button>
+                <button id="btn-random" class="btn">Randomize</button>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <aside class="sidebar">
+                <section class="control-section">
+                    <label for="rule-select">Rule Set</label>
+                    <select id="rule-select" class="select-input">
+                        <option value="life">Conway's Life (B3/S23)</option>
+                        <option value="brians-brain">Brian's Brain</option>
+                        <option value="wireworld">Wireworld</option>
+                        <option value="seeds">Seeds (B2/S)</option>
+                    </select>
+                </section>
+
+                <section class="control-section">
+                    <label for="preset-select">Presets</label>
+                    <select id="preset-select" class="select-input">
+                        <option value="">Select preset...</option>
+                    </select>
+                </section>
+
+                <section class="control-section">
+                    <label for="speed-range">Simulation Speed (<span id="speed-val">20</span> TPS)</label>
+                    <input type="range" id="speed-range" min="1" max="60" value="20">
+                </section>
+
+                <section class="control-section">
+                    <label for="zoom-range">Zoom Scale (<span id="zoom-val">10</span>px)</label>
+                    <input type="range" id="zoom-range" min="4" max="24" value="10">
+                </section>
+
+                <section class="control-section">
+                    <button id="btn-export" class="btn full">Export State</button>
+                    <button id="btn-import" class="btn full">Import State</button>
+                </section>
+
+                <div class="stats-panel">
+                    <div class="stat-row"><span>Generation:</span> <span id="stat-gen">0</span></div>
+                    <div class="stat-row"><span>Active Cells:</span> <span id="stat-cells">0</span></div>
+                </div>
+            </aside>
+
+            <main class="viewport-container">
+                <canvas id="sim-canvas"></canvas>
+            </main>
+        </div>
+    </div>
+
+    <div id="import-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Import Grid State (JSON)</h3>
+            <textarea id="import-textarea" placeholder="Paste JSON state here..."></textarea>
+            <div class="modal-actions">
+                <button id="btn-import-cancel" class="btn">Cancel</button>
+                <button id="btn-import-confirm" class="btn primary">Load</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
